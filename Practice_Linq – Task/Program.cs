@@ -361,14 +361,23 @@ namespace Practice_Linq___Task
             //Query 14: Вивести ТОП-5 турнірів за середньою результативністю (результативність - сума забитих м'ячів).
             //Вихідні турніри повині мати властивості: Tournament - назва турніру, AvgGoals - середня результативність.   
 
-            var selectedGames = games; // допиши запит
+            var selectedGames = games
+                .GroupBy(g => g.Tournament)
+                .Select(t => new
+                {
+                    Tournament = t.Key,
+                    AvgGoals = t.Average(g => g.Home_score + g.Away_score)
+                })
+                .OrderByDescending(t => t.AvgGoals)
+                .Take(5);
 
 
             // Результат
             Console.WriteLine("\n======================== QUERY 14 ========================");
 
             //foreach
-
+            foreach (var t in selectedGames)
+                Console.WriteLine($"{t.Tournament} - {t.AvgGoals:F2}");
         }
 
 
@@ -378,14 +387,27 @@ namespace Practice_Linq___Task
             //Query 15: Вивести команди відсортовані за алфавітом, які за вечь час зіграли всього 1 гру.
             //Вихідні команди повині мати властивості: Team - назва команди, Count - кількість ігор.  
 
-            var selectedGames = games; // допиши запит
+            var selectedGames = games
+                .SelectMany(g => new[]
+                {
+                    g.Home_team, g.Away_team
+                })
+                .GroupBy(team => team)
+                .Select(t => new 
+                { 
+                    Team = t.Key, 
+                    Count = t.Count()
+                })
+                .Where(t => t.Count == 1)
+                .OrderBy(t => t.Team);
 
 
             // Результат
             Console.WriteLine("\n======================== QUERY 15 ========================");
 
             //foreach
-
+            foreach (var t in selectedGames)
+                Console.WriteLine($"{t.Team} - {t.Count}");
         }
 
     }
