@@ -120,7 +120,7 @@ namespace Practice_Linq___Task
             //Query 4: Вивести всі матчі збірної Германії з 2018 року по 2020 рік (включно), в яких вона на виїзді програла.
 
             var selectedGames = games
-                .Where(g => g.Country == "Germany"
+                .Where(g => g.Country != "Germany"
                         && (g.Date.Year >= 2018 && g.Date.Year <= 2020)
                         && ((g.Home_team == "Germany" && g.Home_score < g.Away_score)
                             || (g.Away_team == "Germany" && g.Away_score < g.Home_score)));
@@ -167,14 +167,21 @@ namespace Practice_Linq___Task
             //Query 6: Вивести всі матчі останнього чемпіоната світу з футболу (FIFA World Cup), починаючи з чвертьфіналів (тобто останні 8 матчів).
             //Матчі мають відображатися від фіналу до чвертьфіналів (тобто у зворотній послідовності).
 
-            var selectedGames = games; // допиши запит
+            var selectedGames = games
+                .Where(g => g.Tournament == "FIFA World Cup")
+                .OrderByDescending(g => g.Date)
+                .Take(8);
 
 
             // Результат
             Console.WriteLine("\n======================== QUERY 6 ========================");
 
             //foreach
-
+            foreach (var g in selectedGames)
+            {
+                Console.WriteLine($"{g.Date:dd.MM.yyyy} {g.Home_team} - {g.Away_team}, " +
+                    $"Score: {g.Home_score} - {g.Away_score}, Country: {g.Country}");
+            }
         }
 
         // Запит 7
