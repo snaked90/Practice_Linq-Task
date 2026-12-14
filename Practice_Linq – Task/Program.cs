@@ -141,16 +141,24 @@ namespace Practice_Linq___Task
         // Запит 5
         static void Query5(List<FootballGame> games)
         {
-            //Query 5: Вивести всі кваліфікаційні матчі (UEFA Euro qualification), які відбулися у Києві чи у Харкові, а також за умови перемоги української збірної.
+            //Query 5: Вивести всі кваліфікаційні матчі (UEFA Euro qualification), які відбулися у Києві чи у Харкові,
+            //а також за умови перемоги української збірної.
 
-            var selectedGames = games; // допиши запит
+            var selectedGames = games
+                .Where(g => g.Tournament == "UEFA Euro qualification"
+                        && (g.City == "Kharkiv" || g.City == "Kyiv")
+                        && (g.Home_team == "Ukraine" && g.Home_score > g.Away_score));
 
 
             // Результат
             Console.WriteLine("\n======================== QUERY 5 ========================");
 
             //foreach
-
+            foreach (var g in selectedGames)
+            {
+                Console.WriteLine($"{g.Date:dd.MM.yyyy} {g.Home_team} - {g.Away_team}, " +
+                    $"Score: {g.Home_score} - {g.Away_score}, Country: {g.Country}");
+            }
         }
 
         // Запит 6
