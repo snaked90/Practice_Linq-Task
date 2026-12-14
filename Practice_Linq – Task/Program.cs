@@ -60,8 +60,8 @@ namespace Practice_Linq___Task
             //foreach
             foreach (var g in selectedGames)
             {
-                Console.WriteLine($"{g.Date:yyyy-MM-dd} | {g.Home_team} {g.Home_score}:{g.Away_score} " +
-                    $"{g.Away_team} | {g.Tournament} | {g.City}, {g.Country}");
+                Console.WriteLine($"{g.Date:dd.MM.yyyy} {g.Home_team} - {g.Away_team}, " +
+                    $"Score: {g.Home_score} - {g.Away_score}, Country: {g.Country}");
             }
 
 
@@ -72,13 +72,22 @@ namespace Practice_Linq___Task
         {
             //Query 2: Вивести Friendly матчі збірної Італії, які вона провела з 2020 року.  
 
-            var selectedGames = games; // допиши запит
+            var selectedGames = games
+                .Where(g => g.Tournament == "Friendly" 
+                        && (g.Home_team == "Italy" || g.Away_team == "Italy") 
+                        && g.Date.Year >= 2020);
 
 
             // Результат
             Console.WriteLine("\n======================== QUERY 2 ========================");
 
             //foreach
+            foreach (var g in selectedGames)
+            {
+                Console.WriteLine($"{g.Date:dd.MM.yyyy} {g.Home_team} - {g.Away_team}, " +
+                    $"Score: {g.Home_score} - {g.Away_score}, Country: {g.Country}");
+            }
+                
 
         }
 
