@@ -393,13 +393,14 @@ namespace Practice_Linq___Task
                     g.Home_team, g.Away_team
                 })
                 .GroupBy(team => team)
-                .Select(t => new 
-                { 
-                    Team = t.Key, 
+                .Select(t => new
+                {
+                    Team = t.Key,
                     Count = t.Count()
                 })
                 .Where(t => t.Count == 1)
                 .OrderBy(t => t.Team);
+
 
 
             // Результат
